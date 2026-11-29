@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consulta · SaludGuía</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="index.html">SaludGuía</a
+      ><a href="limites.html">Qué puede y qué no puede hacer</a>
+    </header>
+    <main>
+      <div class="aviso">
+        Este asistente orienta trámites. No da diagnósticos ni indicaciones
+        médicas. <a href="limites.html">Ver límites</a>
+      </div>
+      <section class="card">
+        <h1>Hola, ¿qué trámite necesitas?</h1>
+        <p>Te ayudo con citas, autorizaciones y requisitos.</p>
+        <ul class="opciones">
+          <li><a class="btn" href="respuesta-cita.html">Pedir una cita</a></li>
+          <li>
+            <a class="btn" href="respuesta-autorizacion.html"
+              >Autorizar un examen</a
+            >
+          </li>
+          <li>
+            <a class="btn" href="respuesta-requisitos.html"
+              >Requisitos para una cita</a
+            >
+          </li>
+          <li>
+            <a class="btn" href="respuesta-cancelar.html"
+              >Cancelar o cambiar una cita</a
+            >
+          </li>
+        </ul>
+        <form action="error.html">
+          <label for="q" class="nota" hidden>Tu consulta</label>
+          <input id="q" type="text" placeholder="Escribe tu consulta" /><button
+            class="btn principal"
+            type="submit"
+          >
+            Enviar
+          </button>
+        </form>
+        <p class="nota">
+          Para ver el error de la maqueta:
+          <a href="error.html">probar una consulta que no entiende</a>.
+        </p>
+      </section>
+    </main>
+    <p class="urgencia">
+      <strong>¿Es una urgencia?</strong> No uses el chat: llama a la línea de
+      emergencias 123.<br />Maqueta con contenido de ejemplo.
+    </p>
+  </body>
+</html>
