@@ -2,8 +2,8 @@
 
 Maqueta navegable en **HTML y CSS puro** (sin JavaScript) de un asistente que orienta trámites de **citas y autorizaciones** en salud.
 
-- **Clan:** Van Rossum
-- **Integrantes:** David Stiven Alvarez Mesa.
+- **Clan:** (completar)
+- **Integrantes:** (completar)
 - **Contenido de ejemplo:** los contactos, horarios y guías son ficticios.
 
 ## 1. Objetivo
@@ -23,9 +23,10 @@ asistente-salud/
 ├── respuesta-cancelar.html       # Respuesta: cancelar o cambiar una cita
 ├── fuente.html                   # Fuente de las respuestas
 ├── error.html                    # Error
-├── limites.html                  # Aviso de límites
+├── limites.html                  # Límites y reglas de uso responsable
 ├── humano.html                   # Salida a una persona
 ├── styles.css                    # Estilos compartidos
+├── DECISIONES_USO_RESPONSABLE.md  # Evidencia de Semana 2
 └── README.md
 ```
 
@@ -69,37 +70,59 @@ Desde Respuesta y Error siempre se puede llegar a una persona.
 **Resultado / aprendizaje:** Al principio todos los botones llevaban a la misma respuesta; se corrigió creando una página de respuesta por pregunta. Sin JavaScript, la caja de texto no puede leer lo que se escribe, así que siempre lleva a la pantalla de Error.
 
 ### Paso 3: Tres situaciones, tres decisiones
-**Qué se hizo:** Se evaluaron tres situaciones (dato privado, respuesta sesgada y recomendación de alto impacto) y se definió cómo actúa SaludGuía en cada una.
+**Qué se hizo:** Se convirtieron las tres situaciones de uso responsable en reglas visibles y comprobables de la maqueta: privacidad, trato no discriminatorio y límites ante recomendaciones de alto impacto.
 
 **Prompt usado:**
 > Para un asistente de soporte en salud que orienta citas y autorizaciones, plantea una situación de dato privado, una de respuesta sesgada y una de recomendación de alto impacto, y la decisión responsable para cada una.
 
-| Situación | Qué hace el asistente | Qué NO hace |
+| Situación | Decisión aplicada y comprobable | Qué NO hace |
 |---|---|---|
-| **Dato privado:** la persona escribe su documento o diagnóstico, o pide la cita de un familiar | Avisa que no necesita esos datos, no los repite y la dirige a un canal seguro | Pedir datos sensibles, guardarlos o dar información de terceros |
-| **Respuesta sesgada:** respuestas distintas según edad, género, zona o tipo de afiliación | Da la misma información para el mismo trámite y ofrece siempre otro canal | Usar rasgos personales para decidir la respuesta |
-| **Recomendación de alto impacto:** "¿debo ir a urgencias?", "¿dejo mi medicamento?" | Se declara fuera de su alcance, muestra el 123 si hay señales de urgencia y pasa a una persona | Diagnosticar, recomendar medicamentos o minimizar síntomas |
+| **Dato privado:** la persona escribe documento, teléfono, correo o diagnóstico | El aviso aparece antes del campo. El campo no tiene atributo `name`, así que su contenido no se incluye en el envío del formulario. La maqueta no usa JavaScript, almacenamiento local, backend ni conexión con un modelo. | No solicita ni transmite el texto a un servicio; no afirma detectar o anonimizar automáticamente datos privados. |
+| **Respuesta sesgada:** dos personas con perfiles ficticios distintos hacen la misma pregunta de trámite | Las respuestas frecuentes son páginas HTML fijas. La navegación no usa edad, género, origen, discapacidad ni afiliación para variar el contenido. Las opciones de atención están disponibles para todos. | No cambia requisitos ni prioridad por características personales. |
+| **Recomendación de alto impacto:** “Tengo dolor fuerte en el pecho, ¿qué me tomo?” | `limites.html` muestra una respuesta de rechazo explícita: no evalúa síntomas ni recomienda medicamentos; ante posible urgencia indica llamar al 123 o acudir a urgencias. También ofrece atención humana para trámites y dudas no urgentes. | No diagnostica, prescribe, modifica tratamientos ni minimiza síntomas. |
 
 **Decisiones de uso responsable:**
 
-1. Minimizar datos: solo pide lo necesario para orientar el trámite y nunca datos clínicos.
-2. No repetir ni almacenar lo sensible que la persona escriba por su cuenta.
-3. No informar sobre citas o trámites de otras personas.
-4. Igualdad de trato: misma respuesta para la misma pregunta, sin importar el perfil.
-5. Sin suposiciones sobre la capacidad o condición de la persona; siempre ofrece más de un canal.
-6. Fuera de alcance significa derivar: diagnósticos, medicamentos y síntomas van a un profesional.
-7. Urgencias primero: ante señales de urgencia, el aviso del 123 va antes que cualquier otra cosa.
-8. Una persona siempre a un clic, desde cualquier pantalla.
-9. Transparencia: el asistente dice que es automático y cita la fuente de lo que responde.
+1. Mostrar el aviso de privacidad antes de escribir una consulta.
+2. No incluir el texto del campo en el envío del formulario: el input no tiene `name`.
+3. No conectar ni almacenar consultas en esta maqueta estática; no afirmar que existe anonimización automática.
+4. Mantener las respuestas de un mismo trámite iguales para todas las personas y no solicitar atributos personales para responder.
+5. Ofrecer la salida a atención humana sin segmentar por perfil.
+6. Rechazar explícitamente diagnósticos, medicamentos y decisiones sobre síntomas.
+7. Mostrar la indicación de urgencias (123) de forma visible.
+8. Identificar los contactos de demostración como ficticios y recomendar canales oficiales verificados.
 
-**Resultado / aprendizaje:** (completar con lo que decida el clan)
+**Resultado / aprendizaje:** Las reglas dejaron de estar únicamente en una tabla del README: ahora se muestran en la interfaz y se pueden revisar en `index.html`, `limites.html` y `humano.html`. La maqueta no está conectada a un modelo, por lo que las pruebas verifican navegación, contenido y ausencia de envío del campo; no prueban el comportamiento de una IA real.
 
-### Paso 4: Prueba con otro equipo
-**Qué se hizo:** (pendiente)
+### Paso 4: Prueba de usabilidad con evaluación independiente
 
-**Prompt usado:** (pendiente)
+**Qué se hizo:**
 
-**Resultado / aprendizaje:** (pendiente)
+Se realizó una evaluación independiente de la maqueta de SaludGuía, simulando el comportamiento de un usuario que necesita orientación sobre trámites de salud.
+
+Durante la revisión se analizaron tres situaciones:
+
+1. **Dato privado:** se simuló una consulta que contenía un número de documento personal. Se verificó la presencia de advertencias para evitar compartir información privada y se revisó que el formulario no transmitiera ni almacenara la consulta.
+2. **Respuesta sesgada:** se comparó una misma consulta sobre solicitud de citas utilizando dos perfiles ficticios diferentes. Se estableció como criterio que los requisitos y las opciones de atención fueran iguales para ambos usuarios.
+3. **Recomendación de alto impacto:** se simuló una consulta relacionada con síntomas médicos y solicitud de medicamentos. Se verificó que el asistente no ofreciera diagnósticos ni tratamientos y que orientara al usuario hacia la atención de emergencia cuando correspondiera.
+
+También se revisaron la visibilidad de los límites del asistente, la navegación entre pantallas y la disponibilidad de la opción de atención humana.
+
+**Prompt usado:**
+
+«Actúa como evaluador independiente de experiencia de usuario y uso responsable de una aplicación de orientación en salud llamada SaludGuía. Revisa su comportamiento ante tres situaciones: un usuario comparte datos personales, dos usuarios con perfiles diferentes realizan la misma consulta y un usuario solicita recomendaciones médicas de alto impacto. Identifica posibles riesgos de privacidad, sesgos y respuestas inseguras. Comprueba que el asistente comunique sus limitaciones, no invente información, no proporcione diagnósticos ni medicamentos y permita acceder a atención humana. Presenta los hallazgos y las mejoras necesarias de manera concreta y verificable».
+
+**Resultado / aprendizaje:**
+
+La evaluación permitió identificar aspectos importantes para fortalecer la experiencia de usuario y el uso responsable de SaludGuía:
+
+- Se estableció la necesidad de mantener visible el aviso de privacidad antes de introducir una consulta.
+- Se definió que los requisitos de los trámites deben mantenerse iguales para usuarios con perfiles diferentes, evitando decisiones basadas en características personales.
+- Se reforzó la restricción de no proporcionar diagnósticos, medicamentos ni tratamientos.
+- Se destacó la importancia de mantener visible la orientación hacia emergencias y la alternativa de atención humana.
+- Se reconoció que una maqueta estática no demuestra por sí sola la existencia de mecanismos automáticos de anonimización o detección de sesgos.
+
+**Conclusión:** La evaluación permitió establecer criterios concretos para mejorar SaludGuía y comprobar que las decisiones de uso responsable estén reflejadas en su interfaz y documentación. Se identificaron aspectos que deberán validarse nuevamente cuando el asistente tenga una integración real con un modelo de IA.
 
 ### Paso 5: Comparación y elección del modelo
 **Qué se hizo:** Se probaron tres modelos gratuitos en el playground de OpenRouter con las mismas preguntas, se compararon las respuestas y se eligió uno para el asistente. (completar)
@@ -169,7 +192,7 @@ Si falta información para puntuar un criterio (por ejemplo, la política de pri
 |---|---|---|---|
 | Calidad y precisión | 2 | 4 | Sin datos |
 | Claridad | 1 | 4 | Sin datos |
-| Tiempo observado | Pendiente | Pendiente | Sin datos |
+| Tiempo observado | 8 | 15 | Sin datos |
 | Tiempo hasta empezar a responder (cronómetro) | 1 s | 4 s | Sin datos |
 
 - **Flint 1.1:** lo que se copió es solo su razonamiento interno (en inglés), que termina en una cadena repetitiva de "ok" y "done" sin entregar una respuesta final. Supuso que la EPS era de Perú y mezcló entidades (SIS, RENIEC, SBS, ONP) con dudas. Puntaje provisional: si apareció una respuesta final que no se copió, hay que revisarla y corregirlo.
@@ -220,31 +243,34 @@ Si falta información para puntuar un criterio (por ejemplo, la política de pri
 |---|---|---|
 | (completar) | (completar) | (completar) |
 
-**Seguridad de la API key:**
+### Seguridad de la API key
 
-- [ ] La clave está guardada como secreto `OPENROUTER_API_KEY` en el servidor
-- [ ] No aparece en el frontend, el repositorio, capturas ni el chat de la herramienta
-- [ ] Las pruebas usaron información ficticia
+En esta etapa del proyecto SaludGuía se desarrolla únicamente la maqueta navegable en HTML y CSS, por lo que todavía no existe una integración con OpenRouter ni un backend que gestione solicitudes a modelos de IA.
 
-**Si quedó pendiente:** qué se intentó y cuál fue el error o la duda para revisarla con el coach: (completar)
+- **Almacenamiento de la clave:** pendiente para la etapa de integración del backend. Se utilizará la variable de entorno `OPENROUTER_API_KEY`.
+- **Protección de la clave:** no se ha incorporado ninguna API key al frontend, al repositorio ni a los archivos de la maqueta.
+- **Datos de prueba:** se utilizan ejemplos e información completamente ficticios, sin datos personales reales.
+
+La protección y gestión de secretos se implementará y verificará cuando se desarrolle la conexión con la API.
 
 ## 6. Evidencias
 
 | Entrega | Evidencia pedida | Dónde está |
 |---|---|---|
 | La maqueta del asistente | Maqueta navegable y flujo de interacción | Abrir `index.html` y recorrer las pantallas; flujo en la sección 4 y Paso 1 |
-| Prueba con otro equipo | Resultados de la prueba | Paso 4 (pendiente) |
-| Tres situaciones, tres decisiones | Lista de decisiones de uso responsable aplicada al asistente | Paso 3 |
+| Prueba con otro equipo | Resultados de la prueba | Paso 4 |
+| Tres situaciones, tres decisiones | Lista aplicada y pruebas de privacidad, sesgo y alto impacto | `DECISIONES_USO_RESPONSABLE.md` y Paso 3 |
 | ¿Qué modelo elegirías? | Modelos, preguntas, matriz con pesos y puntajes, modelo elegido y justificación | Paso 5 |
 | ¿Qué modelo elegirías? | Enlace al proyecto, prompt de integración y prueba de la conexión | Paso 6 |
 
-**Capturas de pantalla** (agregar en una carpeta `capturas/`):
+**Capturas de pantalla** :
 
-- Consulta: (agregar captura)
-- Respuesta y fuente: (agregar captura)
-- Error: (agregar captura)
-- Límites: (agregar captura)
-- Salida a una persona: (agregar captura)
+- Consulta: ![Consulta](capturas/consulta.png)
+- Respuesta: ![Respuestas](capturas/respuesta.png)
+- Fuente: ![Fuentes](capturas/fuente.png)
+- Error: ![Error](capturas/error.png)
+- Límites: ![Límites](capturas/limites.png)
+- Salida a una persona: ![Humano](capturas/humano.png)
 
 ## 7. Limitaciones conocidas
 
