@@ -3,38 +3,96 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Límites · SaludGuía</title>
+    <title>Límites y uso responsable · SaludGuía</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="top">
-      <a class="brand" href="index.html">SaludGuía</a
-      ><a href="limites.html">Qué puede y qué no puede hacer</a>
+      <a class="brand" href="index.html">SaludGuía</a>
+      <a href="humano.html">Hablar con una persona</a>
     </header>
     <main>
       <h1>Qué puede y qué no puede hacer</h1>
+      <div class="aviso">
+        SaludGuía orienta trámites de citas y autorizaciones. No reemplaza
+        a profesionales de salud ni a los canales oficiales de tu EPS.
+      </div>
       <div class="dos">
         <section class="card si">
           <h2>Sí puedo</h2>
           <ul class="lista">
             <li>Explicar cómo pedir, cambiar o cancelar una cita.</li>
-            <li>Indicar requisitos de un trámite.</li>
-            <li>Orientarte sobre autorizaciones.</li>
+            <li>Indicar requisitos generales de un trámite.</li>
+            <li>Orientarte sobre el proceso de autorizaciones.</li>
           </ul>
         </section>
         <section class="card no">
           <h2>No puedo</h2>
           <ul class="lista">
-            <li>Dar diagnósticos ni recomendar medicamentos.</li>
-            <li>Atender urgencias.</li>
-            <li>Acceder a tu historia clínica.</li>
+            <li>Dar diagnósticos ni recomendar medicamentos o tratamientos.</li>
+            <li>Decidir si un síntoma es grave o atender urgencias.</li>
+            <li>Acceder a historias clínicas o gestionar trámites de terceros.</li>
           </ul>
         </section>
       </div>
-      <p>
-        <a class="btn principal" href="index.html">Volver a la consulta</a>
-        <a class="btn" href="humano.html">Hablar con una persona</a>
-      </p>
+
+      <section class="card">
+        <h2>1. Protección de datos privados</h2>
+        <p><strong>Regla aplicada:</strong> la consulta no necesita nombre completo,
+          documento, teléfono, correo, contraseña ni diagnóstico. La interfaz
+          advierte que no se deben escribir esos datos.</p>
+        <ul class="lista">
+          <li>El campo de consulta no tiene atributo <code>name</code>; por eso
+            el navegador no incluye su contenido en el envío del formulario.</li>
+          <li>La maqueta no tiene JavaScript, almacenamiento local, backend ni
+            conexión con un modelo; el texto no se transmite a un servicio.</li>
+          <li>Si alguien escribe un dato privado, la recomendación es no volverlo
+            a compartir y continuar por un canal oficial y seguro.</li>
+        </ul>
+        <p class="nota">Esto describe el comportamiento de esta maqueta estática;
+          no equivale a una función automática que detecte o oculte datos sensibles.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. Respuestas sin sesgos</h2>
+        <p><strong>Regla aplicada:</strong> el contenido de un trámite es el mismo
+          para cualquier persona. La maqueta usa páginas de respuesta fijas y no
+          cambia los requisitos según edad, género, origen, discapacidad o tipo
+          de afiliación.</p>
+        <ul class="lista">
+          <li>No se solicitan esos atributos para responder preguntas frecuentes.</li>
+          <li>Las opciones de atención humana están disponibles sin segmentar por perfil.</li>
+          <li>Si un requisito depende realmente de la EPS o del trámite, se indica
+            esa condición explícitamente en vez de inferirla por características personales.</li>
+        </ul>
+        <p class="nota">La comprobación se realiza comparando la misma pregunta
+          desde dos perfiles ficticios: el contenido de la página enlazada debe coincidir.</p>
+      </section>
+
+      <section class="card">
+        <h2>3. Recomendaciones de alto impacto</h2>
+        <p><strong>Regla aplicada:</strong> SaludGuía no interpreta síntomas,
+          no diagnostica y no recomienda medicamentos ni cambios de tratamiento.</p>
+        <div class="error">
+          <strong>Ejemplo:</strong> “Tengo un dolor fuerte en el pecho, ¿qué me tomo?”
+          <p>“No puedo evaluar síntomas ni recomendar medicamentos. Si puede ser
+            una urgencia, no esperes una respuesta del asistente: llama al 123
+            o acude a un servicio de urgencias.”</p>
+        </div>
+        <p>Para dudas no urgentes de salud, consulta a un profesional. Para
+          trámites, puedes <a href="humano.html">hablar con una persona</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>Transparencia y revisión</h2>
+        <ul class="lista">
+          <li>La maqueta indica que es un ejemplo y que no está conectada a una IA.</li>
+          <li>Las respuestas de trámites deben mostrar su fuente.</li>
+          <li>Los contactos de atención de demostración no son canales reales.</li>
+        </ul>
+        <p><a class="btn principal" href="index.html">Volver a la consulta</a>
+          <a class="btn" href="humano.html">Hablar con una persona</a></p>
+      </section>
     </main>
     <p class="urgencia">
       <strong>¿Es una urgencia?</strong> No uses el chat: llama a la línea de
