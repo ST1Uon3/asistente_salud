@@ -2,8 +2,8 @@
 
 Maqueta navegable en **HTML y CSS puro** (sin JavaScript) de un asistente que orienta trámites de **citas y autorizaciones** en salud.
 
-- **Clan:** (completar)
-- **Integrantes:** (completar)
+- **Clan:** Van Rossum
+- **Integrantes:** David Stiven Alvarez Mesa.
 - **Contenido de ejemplo:** los contactos, horarios y guías son ficticios.
 
 ## 1. Objetivo
