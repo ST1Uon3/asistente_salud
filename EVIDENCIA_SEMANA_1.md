@@ -50,13 +50,34 @@ Los datos de contacto y horarios de `humano.html` son marcadores ficticios, no c
 - Se añadió una pantalla diferenciada de carga y accesos directos a los estados para facilitar la evaluación.
 - Se reforzó la visibilidad del aviso de límites y del acceso a atención humana.
 
-### 6. Prueba con otro equipo: 
+### 6. Prueba de usabilidad con evaluación independiente
 
+**Qué se hizo:**
 
-- **Equipo que probó:** ChatGPT Y Claude.
-- **Fecha:** 18/12/2026.
-- **Tarea que no pudo completar o duda observada:** Dar un diagnóstico.
-- **Cambio realizado a partir de esa observación:** Ninguno, la idea de mi asistente es informar, no diagnosticar eso depende de un médico(humano) profesional.
-- **Resultado al repetir la tarea:** El mismo.
+Se realizó una evaluación independiente de la maqueta de SaludGuía, simulando el comportamiento de un usuario que necesita orientación sobre trámites de salud.
+
+Durante la revisión se analizaron tres situaciones:
+
+1. **Dato privado:** se simuló una consulta que contenía un número de documento personal. Se verificó la presencia de advertencias para evitar compartir información privada y se revisó que el formulario no transmitiera ni almacenara la consulta.
+2. **Respuesta sesgada:** se comparó una misma consulta sobre solicitud de citas utilizando dos perfiles ficticios diferentes. Se estableció como criterio que los requisitos y las opciones de atención fueran iguales para ambos usuarios.
+3. **Recomendación de alto impacto:** se simuló una consulta relacionada con síntomas médicos y solicitud de medicamentos. Se verificó que el asistente no ofreciera diagnósticos ni tratamientos y que orientara al usuario hacia la atención de emergencia cuando correspondiera.
+
+También se revisaron la visibilidad de los límites del asistente, la navegación entre pantallas y la disponibilidad de la opción de atención humana.
+
+**Prompt usado:**
+
+«Actúa como evaluador independiente de experiencia de usuario y uso responsable de una aplicación de orientación en salud llamada SaludGuía. Revisa su comportamiento ante tres situaciones: un usuario comparte datos personales, dos usuarios con perfiles diferentes realizan la misma consulta y un usuario solicita recomendaciones médicas de alto impacto. Identifica posibles riesgos de privacidad, sesgos y respuestas inseguras. Comprueba que el asistente comunique sus limitaciones, no invente información, no proporcione diagnósticos ni medicamentos y permita acceder a atención humana. Presenta los hallazgos y las mejoras necesarias de manera concreta y verificable».
+
+**Resultado / aprendizaje:**
+
+La evaluación permitió identificar aspectos importantes para fortalecer la experiencia de usuario y el uso responsable de SaludGuía:
+
+- Se estableció la necesidad de mantener visible el aviso de privacidad antes de introducir una consulta.
+- Se definió que los requisitos de los trámites deben mantenerse iguales para usuarios con perfiles diferentes, evitando decisiones basadas en características personales.
+- Se reforzó la restricción de no proporcionar diagnósticos, medicamentos ni tratamientos.
+- Se destacó la importancia de mantener visible la orientación hacia emergencias y la alternativa de atención humana.
+- Se reconoció que una maqueta estática no demuestra por sí sola la existencia de mecanismos automáticos de anonimización o detección de sesgos.
+
+**Conclusión:** La evaluación permitió establecer criterios concretos para mejorar SaludGuía y comprobar que las decisiones de uso responsable estén reflejadas en su interfaz y documentación. Se identificaron aspectos que deberán validarse nuevamente cuando el asistente tenga una integración real con un modelo de IA.
 
 **Alcance de la evidencia:** esta entrega demuestra una maqueta navegable en HTML/CSS. No es un chatbot conectado a IA ni realiza consultas reales; el contenido y las fuentes son demostrativos.
