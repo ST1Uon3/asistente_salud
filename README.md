@@ -282,7 +282,7 @@ La protección y gestión de secretos se implementará y verificará cuando se d
 
 | Fecha | Decisión | Motivo |
 |---|---|---|
-| (completar) | CSS puro, sin frameworks | Requisito del trabajo |
+| 2026-12-14 | CSS puro, sin frameworks | Requisito del trabajo |
 | (completar) | Sector salud (citas y autorizaciones) | Hay muchos problemas de soporte y el asistente puede resolver los repetitivos |
 | (completar) | Una respuesta por pregunta frecuente | Con una sola respuesta, la maqueta no se sentía real |
 | 2026-12-03 | Puntuar por pregunta solo calidad, claridad y tiempo; el resto al final | Costo, privacidad y ajuste dependen del modelo o de las preguntas del asistente, no de una sola pregunta |
