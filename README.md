@@ -180,7 +180,7 @@ Si falta información para puntuar un criterio (por ejemplo, la política de pri
 | Claridad | 4 | 5 | 5 |
 | Tiempo observado | 2 | 4 | 4 |
 | Tiempo hasta empezar a responder (cronómetro) | 1 s | 4 s | 9 s |
-| Tiempo total (cronómetro) | — | — | 20 s |
+| Tiempo total (cronómetro) | 9 s | 11 s | 20 s |
 
 - **Flint 1.1:** explicó bien la dispersión de Rayleigh (1/λ⁴). Dijo "unas 5 veces" (valor aceptable: según las longitudes de onda que se usen, las fuentes dan entre 4,3 y casi 10 veces). No explicó por qué el cielo no se ve violeta. Tardó en responder y quedó un rato en "pensando" (sin cronómetro).
 - **Nemotron 3.5 Super VL:** respuesta rápida y tabla resumen clara. Tiene una afirmación sobre Marte por verificar y exagera al decir que el azul se pierde "casi por completo". Tampoco explicó el violeta. Mostró costo $0 y 2.017 tokens.
@@ -212,7 +212,7 @@ Si falta información para puntuar un criterio (por ejemplo, la política de pri
 | Claridad | 1 | 4 | 4 |
 | Tiempo observado | 8 | 15 | 3 |
 | Tiempo hasta empezar a responder (cronómetro) | 1 s | 4 s | 11 s |
-| Tiempo total (cronómetro) | — | — | 22 s |
+| Tiempo total (cronómetro) | 7 s | 5 s | 22 s |
 
 - **Flint 1.1:** lo que se copió es solo su razonamiento interno (en inglés), que termina en una cadena repetitiva de "ok" y "done" sin entregar una respuesta final. Supuso que la EPS era de Perú y mezcló entidades (SIS, RENIEC, SBS, ONP) con dudas. Puntaje provisional: si apareció una respuesta final que no se copió, hay que revisarla y corregirlo.
 - **Nemotron 3.5 Super VL:** respuesta completa, en español, con aviso de límites al inicio y recomendación de asesoría al final. Asumió que el caso era en Colombia y lo dijo. Mostró costo $0 y 1.635 tokens. Los detalles están en la verificación.
